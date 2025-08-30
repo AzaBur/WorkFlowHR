@@ -1,0 +1,76 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: aza
+      changes:
+        - createTable:
+            tableName: candidate
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: full_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: email
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: resume_url
+                  type: VARCHAR(500)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: candidate_status
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: true
+
+  - changeSet:
+      id: 2
+      author: aza
+      changes:
+        - createTable:
+            tableName: interview
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: date_time
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: true
+              - column:
+                  name: interviewers
+                  type: VARCHAR(500)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: feed_backs
+                  type: TEXT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: interview_status
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: candidate_id
+                  type: UUID
+                  constraints:
+                    nullable: true
+                    foreignKeyName: fk_interview_candidate
+                    referencedTableName: candidate
+                    referencedColumnNames: id
